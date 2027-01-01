@@ -1,0 +1,38 @@
+# Hugo 블로그 작업 가이드
+
+- 사이트는 [ulysses3217.github.io](https://ulysses3217.github.io/)에 배포된다. 저장소는 [ulysses3217/ulysses3217.github.io](https://github.com/ulysses3217/ulysses3217.github.io)이고 기본 브랜치는 `main`이다.
+- Hugo의 사이트 주소, 제목, 작성자, GitHub 링크는 `hugo.yaml`에서 관리한다. 글의 작성자 표기는 `ulysses3217`을 사용한다.
+- `themes/PaperMod/`는 Git 서브모듈이다. 블로그 전용 CSS는 `assets/css/extended/`에, 테마 템플릿을 덮어쓰는 파일은 `layouts/`에 둔다. `public/`과 `resources/_gen/`은 Hugo가 생성한다.
+
+## 글 작성
+
+해당 디렉터리에서 비슷한 최근 글을 먼저 확인한다. 새 글 파일명은 `YYMMDD.md`를 사용한다. 예를 들어 `content/papers/250516.md`는 `https://ulysses3217.github.io/papers/250516/`에 배포된다. 게시된 글의 파일명과 경로는 기존 링크를 유지할 수 있도록 보존한다.
+
+| 디렉터리 | 제목 접두사 | `categories` |
+| --- | --- | --- |
+| `content/papers/` | `[논문]` | `논문` |
+| `content/essay/` | `[생각]` | `생각` |
+| `content/dev/` | `[기술]` 또는 `[개발]` | `개발` |
+
+논문 리뷰의 front matter 예시
+
+```yaml
+---
+date: 2026-05-17T00:00:00+09:00
+author: "ulysses3217"
+title: "[논문] 논문 제목"
+categories: "논문"
+weight: 10
+---
+```
+
+- 논문 리뷰는 H2로 Motivation, Related Work, Method, Experiments, Conclusion, Key References를 구성한다. 하위 섹션은 H3를 사용한다. 본문에서는 front matter의 제목을 반복하지 않는다. 수식이 있으면 `math: true`로 KaTeX를 활성화한다.
+- 에세이와 개발 글에서도 주요 섹션은 H2로 작성한다. 이미지 파일은 `static/YYYYMMDD/` 또는 `static/YYYY-MM-DD/`에 저장한다. 예를 들어 `static/20250813/1.jpg`는 글에서 `![이미지 설명](/20250813/1.jpg)`로 참조한다.
+- 초안으로 요청된 글에는 `draft: true`를 사용한다. 현재 `buildFuture: true`이므로 날짜를 미래로 설정해도 초안처럼 숨겨지지 않는다.
+
+## 빌드와 배포
+
+- GitHub Actions는 Hugo Extended `0.152.2`를 사용한다. 처음 클론한 환경에서 테마가 비어 있으면 `git submodule update --init --recursive`로 초기화한다.
+- 로컬 미리보기는 `hugo server -D`를 실행한 뒤 `http://localhost:1313/`에서 확인한다. 배포용 빌드 검증에는 `hugo --gc --minify`를 사용한다. 기존 `public/`을 보존하며 확인하려면 `--destination`에 임시 디렉터리를 지정한다.
+- `main`에 푸시하면 `.github/workflows/deploy.yml`이 GitHub Pages를 배포한다. 배포를 요청받으면 Actions 실행 결과와 공개 사이트에서 영향받는 페이지를 확인한다.
+- `.claude/settings.json`의 Stop 훅은 Claude Code 세션이 끝날 때 `content/` 변경을 자동 커밋하고 푸시한다. Codex에서는 이 훅이 실행되지 않는다.

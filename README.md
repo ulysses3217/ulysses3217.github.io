@@ -10,6 +10,8 @@ Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 
 
 ## 글 쓰는 방법
 
+공통 글 작성 규칙과 배포 확인 방법은 [AGENTS.md](AGENTS.md)를 참고하세요.
+
 ### A. Claude Code로 쓰기 (추천)
 
 ```bash
@@ -47,7 +49,7 @@ git push origin main
 
 ### 자동 push 훅 동작 원리
 
-`.claude/settings.local.json`에 Stop 훅이 설정되어 있습니다.
+`.claude/settings.json`에 Stop 훅이 설정되어 있습니다.
 
 ```
 Claude Code 실행 → 글 작성 → 세션 종료
