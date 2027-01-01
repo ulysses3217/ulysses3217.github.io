@@ -26,7 +26,7 @@ description: 사용자가 AI/ML 논문의 본문(텍스트, PDF 추출본, abstr
 ```yaml
 ---
 date: YYYY-MM-DDTHH:MM:SS+09:00
-author: "oppenheimer1223"
+author: "ulysses3217"
 title: "[논문] 논문 제목"
 categories: "논문"
 weight: 10

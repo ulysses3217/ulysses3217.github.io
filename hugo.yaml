@@ -1,5 +1,5 @@
-baseURL: "https://russellgeum.github.io"
-title: oppenheimer1223's BLOG
+baseURL: "https://ulysses3217.github.io"
+title: ulysses3217's BLOG
 pagination:
   pagerSize: 10
 theme: ["PaperMod"]
@@ -15,10 +15,10 @@ minify:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: oppenheimer1223's BLOG
+  title: ulysses3217's BLOG
   description: "ML/AI 논문 리뷰, 기술 노트, 그리고 일상의 생각을 기록하는 공간"
   keywords: [Blog, ML, AI, 논문리뷰, 딥러닝]
-  author: "oppenheimer1223"
+  author: "ulysses3217"
   images: ["/icon.png"]
   DateFormat: "January 2, 2006"
   defaultTheme: auto # dark, light
@@ -45,7 +45,7 @@ params:
     # disableFingerprinting: true
 
   label:
-    text: "oppenheimer1223's BLOG"
+    text: "ulysses3217's BLOG"
     icon: /icon.png
     iconHeight: 20
 
@@ -71,7 +71,7 @@ params:
 
   socialIcons:
     - name: github
-      url: "https://github.com/russellgeum"
+      url: "https://github.com/ulysses3217"
 
   analytics:
     google:
@@ -87,7 +87,7 @@ params:
     hiddenInSingle: true # hide on single page
 
   editPost:
-    URL: "https://github.com/russellgeum/russellgeum.github.io/blob/main/content"
+    URL: "https://github.com/ulysses3217/ulysses3217.github.io/blob/main/content"
     Text: "Suggest Changes" # edit text
     appendFilePath: true # to append file path to Edit link
 

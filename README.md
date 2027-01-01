@@ -1,8 +1,8 @@
-# russellgeum.github.io
+# ulysses3217.github.io
 
 Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 에세이를 기록하는 공간.
 
-- **블로그 주소**: https://russellgeum.github.io
+- **블로그 주소**: https://ulysses3217.github.io
 - **프레임워크**: Hugo + PaperMod 테마
 - **배포**: GitHub Actions (main 브랜치 push 시 자동 배포)
 
@@ -30,7 +30,7 @@ Claude Code를 켠 뒤 원하는 글을 요청하면 됩니다:
 ```yaml
 ---
 date: YYYY-MM-DD
-author: "oppenheimer1223"
+author: "ulysses3217"
 title: "[논문] 제목"
 categories: "논문"
 weight: 10
@@ -88,8 +88,8 @@ hugo server -D   # http://localhost:1313
 
 ```bash
 # 레포 클론 (서브모듈 포함)
-git clone --recurse-submodules https://github.com/russellgeum/russellgeum.github.io.git
-cd russellgeum.github.io
+git clone --recurse-submodules https://github.com/ulysses3217/ulysses3217.github.io.git
+cd ulysses3217.github.io
 
 # Hugo Extended 설치 필요 (v0.152.2 이상)
 # https://gohugo.io/installation/
