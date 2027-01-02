@@ -29,7 +29,7 @@ Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 
 ---
 date: YYYY-MM-DD
 author: "ulysses3217"
-title: "[논문] 제목"
+title: "제목"
 categories: "논문"
 weight: 10
 ---

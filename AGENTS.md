@@ -8,11 +8,13 @@
 
 해당 디렉터리에서 비슷한 최근 글을 먼저 확인한다. 새 글 파일명은 `YYMMDD.md`를 사용한다. 예를 들어 `content/papers/250516.md`는 `https://ulysses3217.github.io/papers/250516/`에 배포된다. 게시된 글의 파일명과 경로는 기존 링크를 유지할 수 있도록 보존한다.
 
-| 디렉터리 | 제목 접두사 | `categories` |
-| --- | --- | --- |
-| `content/papers/` | `[논문]` | `논문` |
-| `content/article/` | `[생각]` | `생각` |
-| `content/dev/` | `[기술]` 또는 `[개발]` | `개발` |
+| 디렉터리 | `categories` |
+| --- | --- |
+| `content/article/` | `아티클` |
+| `content/papers/` | `논문` |
+| `content/dev/` | `개발` |
+
+- 제목에는 `[논문]`, `[아티클]`, `[생각]`, `[기술]`, `[개발]` 같은 대괄호 분류 접두사를 붙이지 않는다.
 
 - 논문을 받아 블로그 리뷰를 작성할 때는 [publish-paper 스킬](.agents/skills/publish-paper/SKILL.md)을 사용한다. [Harnessing Agentic Evolution](content/papers/260517.md)이 리뷰 형식의 기준이다.
 - 일기나 아티클 원문을 블로그에 등록할 때는 [publish-article 스킬](.agents/skills/publish-article/SKILL.md)을 사용한다. 원문의 소제목과 본문 구조를 유지한다.

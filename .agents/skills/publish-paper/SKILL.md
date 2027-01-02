@@ -32,5 +32,5 @@ description: 사용자가 논문 PDF, 원문 링크, 본문 또는 초록을 주
 ## 저장과 확인
 
 - `content/papers/YYMMDD.md`에 저장한다. 날짜는 게시일의 한국 표준시를 기준으로 잡고 front matter에 `+09:00`을 명시한다. 같은 날짜에 파일이 있으면 기존 글을 보존하고 `YYMMDD2.md`, `YYMMDD3.md` 순으로 빈 이름을 선택한다.
-- front matter에는 `author: "ulysses3217"`, `title: "[논문] 원문 제목"`, `categories: "논문"`, `tags: [...]`(주제 태그 2~4개, 예: `"LLM"`, `"Agent"`, `"Self-Supervised"`), `weight: 10`, `ShowToc: true`, `TocOpen: false`를 사용한다. 수식이 있으면 `math: true`를 추가한다. 초안 요청이면 `draft: true`를 사용한다.
+- front matter에는 `author: "ulysses3217"`, `title: "원문 제목"`(대괄호 분류 접두사 없음), `categories: "논문"`, `tags: [...]`(주제 태그 2~4개, 예: `"LLM"`, `"Agent"`, `"Self-Supervised"`), `weight: 10`, `ShowToc: true`, `TocOpen: false`를 사용한다. 수식이 있으면 `math: true`를 추가한다. 초안 요청이면 `draft: true`를 사용한다.
 - 저장 후 임시 출력 디렉터리에서 Hugo 빌드를 실행하고 생성된 페이지에서 제목, 목차, 표와 수식 설정을 확인한다. 초안 검증에는 `--buildDrafts`를 사용한다. 사용자에게 Markdown 파일 경로와 확인 결과를 알려준다.

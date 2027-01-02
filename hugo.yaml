@@ -93,13 +93,13 @@ params:
     keys: ["title", "tags", "permalink", "summary", "content"]
 menu:
   main:
+    - identifier: article
+      name: 아티클
+      url: /article/
+      weight: 10
     - identifier: papers
       name: 논문
       url: /papers/
-      weight: 10
-    - identifier: article
-      name: 생각
-      url: /article/
       weight: 20
     - identifier: dev
       name: 개발
