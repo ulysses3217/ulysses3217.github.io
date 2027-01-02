@@ -12,28 +12,10 @@ samp {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-/* 포스트 태그/메타 스타일 개선 */
+/* 포스트 메타 스타일 개선 */
 .post-meta,
 .entry-footer {
   font-variant-numeric: tabular-nums;
-}
-
-.post-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.post-tags li {
-  margin-inline-end: 0;
-  margin-bottom: 0;
-}
-
-.post-tags a {
-  border-radius: 999px;
-  padding: 0 12px;
-  font-size: 13px;
-  line-height: 28px;
 }
 
 /* 넓은 표 가로 스크롤 */

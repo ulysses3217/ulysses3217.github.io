@@ -20,7 +20,7 @@
 - 일기나 아티클 원문을 블로그에 등록할 때는 [publish-article 스킬](.agents/skills/publish-article/SKILL.md)을 사용한다. 원문의 소제목과 본문 구조를 유지한다.
 - 새 글을 처음부터 쓰는 경우 아티클과 개발 글의 주요 섹션은 H2로 작성한다. 이미지 파일은 `static/YYYYMMDD/` 또는 `static/YYYY-MM-DD/`에 저장한다. 예를 들어 `static/20250813/1.jpg`는 글에서 `![이미지 설명](/20250813/1.jpg)`로 참조한다.
 - 초안으로 요청된 글에는 `draft: true`를 사용한다. 현재 `buildFuture: true`이므로 날짜를 미래로 설정해도 초안처럼 숨겨지지 않는다.
-- 새 글에는 기존 태그 어휘를 참고해 `tags: [...]`를 1~4개 포함한다. 댓글은 Giscus(`layouts/partials/comments.html`)가 준비되어 있으며, GitHub Discussions 활성화 및 `hugo.yaml`의 `params.giscus` 설정 후 `comments: true`로 켜면 동작한다.
+- 태그(`tags`) 기능은 사용하지 않는다. 댓글은 Giscus(`layouts/partials/comments.html`)가 준비되어 있으며, GitHub Discussions 활성화 및 `hugo.yaml`의 `params.giscus` 설정 후 `comments: true`로 켜면 동작한다.
 
 ## 빌드와 배포
 
