@@ -125,7 +125,7 @@ samp {
     border: 0;
     border-left: 2px solid var(--border);
     border-radius: 0;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -134,7 +134,7 @@ samp {
     list-style: none;
     margin-bottom: 8px;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--primary);
     pointer-events: none;
   }
