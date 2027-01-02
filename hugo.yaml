@@ -9,61 +9,57 @@ buildDrafts: false
 buildFuture: true
 buildExpired: false
 
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
 minify:
   disableXML: true
   minifyOutput: true
 
 params:
   mainSections: ["article", "papers", "dev"]
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+  env: production # to enable opengraph, twitter-cards and schema.
   title: ulysses3217's BLOG
   description: "ML/AI 논문 리뷰, 기술 노트, 그리고 일상의 생각을 기록하는 공간"
   keywords: [Blog, ML, AI, 논문리뷰, 딥러닝]
   author: "ulysses3217"
   images: ["/icon.png"]
-  DateFormat: "January 2, 2006"
+  DateFormat: "2006년 1월 2일"
   defaultTheme: auto # dark, light
   disableThemeToggle: false
 
   ShowReadingTime: true
   ShowShareButtons: true
-  ShowPostNavLinks: false
+  ShowPostNavLinks: true
   ShowBreadCrumbs: false
   ShowCodeCopyButtons: true
   ShowWordCount: false
   ShowRssButtonInSectionTermList: true
   UseHugoToc: true
   disableSpecial1stPost: true
-  disableScrollToTop: true
-  comments: true
-  hidemeta: true
+  disableScrollToTop: false
+  comments: false
+  hidemeta: false
   hideSummary: false # 미리보기 기능
   showtoc: true # Table of Contents 활성화 기능
   tocopen: false # Table of Contents 펼치기 기능
 
-  assets:
-    # disableHLJS: true # to disable highlight.js
-    # disableFingerprinting: true
+  # GitHub Discussions 활성화 및 Giscus 앱 설치 후 아래 값을 채우고 위 comments: true 로 변경하세요.
+  # giscus:
+  #   repo: "ulysses3217/ulysses3217.github.io"
+  #   repoId: "R_kgDORMNQiQ"
+  #   category: "Announcements"
+  #   categoryId: ""
+  #   mapping: "pathname"
+  #   lang: "ko"
 
   label:
     text: "ulysses3217's BLOG"
     icon: /icon.png
     iconHeight: 20
-
-  # # profile-mode
-  # profileMode:
-  #   enabled: false # needs to be explicitly set
-  #   title: ExampleSite
-  #   subtitle: "This is subtitle"
-  #   imageUrl: "<img location>"
-  #   imageWidth: 60
-  #   imageHeight: 60
-  #   imageTitle: my image
-  #   buttons:
-  #     - name: Posts
-  #       url: posts
-  #     - name: Tags
-  #       url: tags
 
   # home-info mode
   homeInfoParams:
@@ -73,14 +69,6 @@ params:
   socialIcons:
     - name: github
       url: "https://github.com/ulysses3217"
-
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
 
   cover:
     hidden: true # hide everywhere but not in structured data
@@ -102,7 +90,7 @@ params:
     threshold: 0.4
     minMatchCharLength: 0
     limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
-    keys: ["title", "permalink", "summary", "content"]
+    keys: ["title", "tags", "permalink", "summary", "content"]
 menu:
   main:
     - identifier: papers
@@ -117,10 +105,18 @@ menu:
       name: 개발
       url: /dev/
       weight: 30
-    - identifier: Categories
-      name: Categories
-      url: /categories/
+    - identifier: tags
+      name: 태그
+      url: /tags/
       weight: 40
+    - identifier: archives
+      name: 아카이브
+      url: /archives/
+      weight: 50
+    - identifier: search
+      name: 검색
+      url: /search/
+      weight: 60
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true
 markup:

@@ -1,0 +1,201 @@
+/* Pretendard 한글 웹폰트 적용 (코드 블록은 모노스페이스 유지) */
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* 포스트 태그/메타 스타일 개선 */
+.post-meta,
+.entry-footer {
+  font-variant-numeric: tabular-nums;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.post-tags li {
+  margin-inline-end: 0;
+  margin-bottom: 0;
+}
+
+.post-tags a {
+  border-radius: 999px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 28px;
+}
+
+/* 넓은 표 가로 스크롤 */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: var(--content-gap);
+}
+
+.table-wrapper > table {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.post-content table th,
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+/* 모바일/데스크톱 이미지 확대(라이트박스) */
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  transition: opacity 0.15s ease;
+}
+
+.post-content a img {
+  cursor: pointer;
+}
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.86);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  cursor: zoom-out;
+}
+
+.lightbox-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-overlay img {
+  max-width: min(94vw, 1280px);
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-caption {
+  max-width: min(90vw, 900px);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* 데스크톱 우측 고정 목차 (Sticky ToC) */
+@media screen and (min-width: 1360px) {
+  .post-single .toc {
+    position: fixed;
+    top: 96px;
+    left: calc(50% + var(--main-width) / 2 + 28px);
+    width: min(260px, calc((100vw - var(--main-width)) / 2 - 48px));
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 12px 14px;
+    background: transparent;
+    border: 0;
+    border-left: 2px solid var(--border);
+    border-radius: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .post-single .toc details summary {
+    cursor: default;
+    list-style: none;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--primary);
+    pointer-events: none;
+  }
+
+  .post-single .toc details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .post-single .toc .details {
+    margin: 0;
+  }
+
+  .post-single .toc .inner {
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+  }
+
+  .post-single .toc ul {
+    margin-inline-start: 12px;
+    list-style: none;
+  }
+
+  .post-single .toc .inner > ul,
+  .post-single .toc .inner > nav > ul {
+    margin-inline-start: 0;
+  }
+
+  .post-single .toc li {
+    margin: 4px 0;
+  }
+
+  .post-single .toc a {
+    display: block;
+    color: var(--secondary);
+    box-shadow: none;
+    transition: color 0.15s ease;
+  }
+
+  .post-single .toc a:hover,
+  .post-single .toc a.toc-active {
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: none;
+  }
+}
+
+/* Giscus 댓글 상단 여백 */
+.giscus-comments {
+  margin-top: 36px;
+}

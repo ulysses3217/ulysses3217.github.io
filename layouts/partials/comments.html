@@ -1,0 +1,53 @@
+{{- with site.Params.giscus }}
+{{- if and .repo .repoId .category .categoryId }}
+<section class="giscus-comments" aria-label="댓글">
+  <div id="giscus-container"></div>
+  <script>
+    (function () {
+      const container = document.getElementById("giscus-container");
+      if (!container) return;
+
+      const getTheme = () => {
+        const current = document.documentElement.dataset.theme;
+        if (current === "dark") return "dark";
+        if (current === "light") return "light";
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      };
+
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", {{ .repo }});
+      script.setAttribute("data-repo-id", {{ .repoId }});
+      script.setAttribute("data-category", {{ .category }});
+      script.setAttribute("data-category-id", {{ .categoryId }});
+      script.setAttribute("data-mapping", {{ .mapping | default "pathname" }});
+      script.setAttribute("data-strict", "0");
+      script.setAttribute("data-reactions-enabled", "1");
+      script.setAttribute("data-emit-metadata", "0");
+      script.setAttribute("data-input-position", "top");
+      script.setAttribute("data-theme", getTheme());
+      script.setAttribute("data-lang", {{ .lang | default "ko" }});
+      script.setAttribute("data-loading", "lazy");
+      container.appendChild(script);
+
+      const syncTheme = () => {
+        const iframe = document.querySelector("iframe.giscus-frame");
+        if (!iframe || !iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: getTheme() } } },
+          "https://giscus.app"
+        );
+      };
+
+      const toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", () => setTimeout(syncTheme, 0));
+      }
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
+    })();
+  </script>
+</section>
+{{- end }}
+{{- end }}

@@ -1,0 +1,110 @@
+<script>
+  (function () {
+    // 1. 넓은 표 가로 스크롤 래퍼 적용 (코드 블록 제외)
+    document.querySelectorAll(".post-content table").forEach((table) => {
+      if (
+        table.closest(".highlight") ||
+        table.closest(".highlighttable") ||
+        table.closest(".table-wrapper")
+      ) {
+        return;
+      }
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-wrapper";
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+
+    // 2. 데스크톱 우측 고정 목차 자동 펼침 및 현재 섹션 강조
+    const tocDetails = document.querySelector(".post-single .toc details");
+    const desktopQuery = window.matchMedia("(min-width: 1360px)");
+
+    if (tocDetails) {
+      const syncTocOpen = () => {
+        if (desktopQuery.matches) {
+          tocDetails.open = true;
+        }
+      };
+      syncTocOpen();
+      desktopQuery.addEventListener("change", syncTocOpen);
+
+      const tocLinks = Array.from(document.querySelectorAll('.post-single .toc a[href^="#"]'));
+      const headingMap = new Map();
+      tocLinks.forEach((link) => {
+        const id = decodeURIComponent(link.getAttribute("href").slice(1));
+        const heading = document.getElementById(id);
+        if (heading) headingMap.set(heading, link);
+      });
+
+      if (headingMap.size > 0 && "IntersectionObserver" in window) {
+        let activeLink = null;
+        const setActive = (link) => {
+          if (activeLink === link) return;
+          if (activeLink) activeLink.classList.remove("toc-active");
+          activeLink = link;
+          if (activeLink) activeLink.classList.add("toc-active");
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setActive(headingMap.get(visible[0].target));
+            }
+          },
+          { rootMargin: "-10% 0px -70% 0px", threshold: [0, 1] }
+        );
+
+        headingMap.forEach((_, heading) => observer.observe(heading));
+      }
+    }
+
+    // 3. 이미지 클릭 확대 라이트박스
+    const images = Array.from(document.querySelectorAll(".post-content img")).filter(
+      (img) => !img.closest("a")
+    );
+    if (images.length > 0) {
+      const overlay = document.createElement("div");
+      overlay.className = "lightbox-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "이미지 확대 보기");
+      overlay.innerHTML =
+        '<button type="button" class="lightbox-close" aria-label="닫기">&times;</button>' +
+        '<img alt="">' +
+        '<div class="lightbox-caption"></div>';
+      document.body.appendChild(overlay);
+
+      const overlayImg = overlay.querySelector("img");
+      const caption = overlay.querySelector(".lightbox-caption");
+      const closeBtn = overlay.querySelector(".lightbox-close");
+
+      const close = () => {
+        overlay.classList.remove("is-open");
+        document.body.style.overflow = "";
+      };
+
+      const open = (img) => {
+        overlayImg.src = img.currentSrc || img.src;
+        overlayImg.alt = img.alt || "";
+        caption.textContent = img.alt || "";
+        caption.style.display = img.alt ? "block" : "none";
+        overlay.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      };
+
+      images.forEach((img) => {
+        img.addEventListener("click", () => open(img));
+      });
+
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay || e.target === closeBtn) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && overlay.classList.contains("is-open")) close();
+      });
+    }
+  })();
+</script>
