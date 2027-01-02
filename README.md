@@ -1,6 +1,6 @@
 # ulysses3217.github.io
 
-Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 에세이를 기록하는 공간.
+Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 아티클을 기록하는 공간.
 
 - **블로그 주소**: https://ulysses3217.github.io
 - **프레임워크**: Hugo + PaperMod 테마
@@ -14,15 +14,15 @@ Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 
 
 ### A. 에이전트 채팅으로 쓰기 (추천)
 
-`AGENTS.md`와 `.agents/skills/` 규칙에 따라 논문 리뷰·에세이 게시·빌드 검증·배포를 채팅으로 요청할 수 있습니다.
+`AGENTS.md`와 `.agents/skills/` 규칙에 따라 논문 리뷰·아티클 게시·빌드 검증·배포를 채팅으로 요청할 수 있습니다.
 
-- 논문 PDF·링크·초록 전달 → `paper-review` 스킬로 규격화된 리뷰 작성
-- 일기·에세이 원문 전달 → `publish-essay` 스킬로 원문 구조를 유지해 게시용 복사본 생성
+- 논문 PDF·링크·초록 전달 → `publish-paper` 스킬로 규격화된 리뷰 작성
+- 일기·아티클 원문 전달 → `publish-article` 스킬로 원문 구조를 유지해 게시용 복사본 생성
 - "게시해 줘" 요청 시 해당 파일만 커밋·푸시 후 GitHub Pages 배포 확인
 
 ### B. 직접 마크다운으로 쓰기
 
-1. `content/papers/`, `content/essay/`, `content/dev/` 중 해당 폴더에 `YYMMDD.md` 파일 생성
+1. `content/papers/`, `content/article/`, `content/dev/` 중 해당 폴더에 `YYMMDD.md` 파일 생성
 2. front matter 작성:
 
 ```yaml
@@ -57,12 +57,12 @@ hugo server -D   # http://localhost:1313
 
 ```
 .
-├── .agents/skills/      # 블로그 작성 스킬 (paper-review, publish-essay)
+├── .agents/skills/      # 블로그 작성 스킬 (publish-paper, publish-article)
 ├── .github/workflows/   # GitHub Actions 배포 워크플로우
 ├── assets/css/extended/ # 블로그 전용 CSS
 ├── content/             # 블로그 글 콘텐츠
 │   ├── papers/          # 논문 리뷰
-│   ├── essay/           # 에세이
+│   ├── article/         # 아티클
 │   └── dev/             # 기술/개발
 ├── layouts/             # PaperMod 템플릿 오버라이드
 ├── static/              # 정적 리소스 (이미지 등)

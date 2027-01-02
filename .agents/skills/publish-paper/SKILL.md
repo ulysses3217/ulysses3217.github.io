@@ -1,5 +1,5 @@
 ---
-name: paper-review
+name: publish-paper
 description: 사용자가 논문 PDF, 원문 링크, 본문 또는 초록을 주고 이 Hugo 블로그에 논문 리뷰를 요청하면 Harnessing Agentic Evolution 글 형식의 한국어 리뷰를 content/papers에 작성한다.
 ---
 

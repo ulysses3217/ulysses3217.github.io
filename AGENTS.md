@@ -11,12 +11,12 @@
 | 디렉터리 | 제목 접두사 | `categories` |
 | --- | --- | --- |
 | `content/papers/` | `[논문]` | `논문` |
-| `content/essay/` | `[생각]` | `생각` |
+| `content/article/` | `[생각]` | `생각` |
 | `content/dev/` | `[기술]` 또는 `[개발]` | `개발` |
 
-- 논문을 받아 블로그 리뷰를 작성할 때는 [paper-review 스킬](.agents/skills/paper-review/SKILL.md)을 사용한다. [Harnessing Agentic Evolution](content/papers/260517.md)이 리뷰 형식의 기준이다.
-- 일기나 에세이 원문을 블로그에 등록할 때는 [publish-essay 스킬](.agents/skills/publish-essay/SKILL.md)을 사용한다. 원문의 소제목과 본문 구조를 유지한다.
-- 새 글을 처음부터 쓰는 경우 에세이와 개발 글의 주요 섹션은 H2로 작성한다. 이미지 파일은 `static/YYYYMMDD/` 또는 `static/YYYY-MM-DD/`에 저장한다. 예를 들어 `static/20250813/1.jpg`는 글에서 `![이미지 설명](/20250813/1.jpg)`로 참조한다.
+- 논문을 받아 블로그 리뷰를 작성할 때는 [publish-paper 스킬](.agents/skills/publish-paper/SKILL.md)을 사용한다. [Harnessing Agentic Evolution](content/papers/260517.md)이 리뷰 형식의 기준이다.
+- 일기나 아티클 원문을 블로그에 등록할 때는 [publish-article 스킬](.agents/skills/publish-article/SKILL.md)을 사용한다. 원문의 소제목과 본문 구조를 유지한다.
+- 새 글을 처음부터 쓰는 경우 아티클과 개발 글의 주요 섹션은 H2로 작성한다. 이미지 파일은 `static/YYYYMMDD/` 또는 `static/YYYY-MM-DD/`에 저장한다. 예를 들어 `static/20250813/1.jpg`는 글에서 `![이미지 설명](/20250813/1.jpg)`로 참조한다.
 - 초안으로 요청된 글에는 `draft: true`를 사용한다. 현재 `buildFuture: true`이므로 날짜를 미래로 설정해도 초안처럼 숨겨지지 않는다.
 
 ## 빌드와 배포
