@@ -14,19 +14,7 @@
 | `content/essay/` | `[생각]` | `생각` |
 | `content/dev/` | `[기술]` 또는 `[개발]` | `개발` |
 
-논문 리뷰의 front matter 예시
-
-```yaml
----
-date: 2026-05-17T00:00:00+09:00
-author: "ulysses3217"
-title: "[논문] 논문 제목"
-categories: "논문"
-weight: 10
----
-```
-
-- 논문 리뷰는 H2로 Motivation, Related Work, Method, Experiments, Conclusion, Key References를 구성한다. 하위 섹션은 H3를 사용한다. 본문에서는 front matter의 제목을 반복하지 않는다. 수식이 있으면 `math: true`로 KaTeX를 활성화한다.
+- 논문을 받아 블로그 리뷰를 작성할 때는 [paper-review 스킬](.agents/skills/paper-review/SKILL.md)을 사용한다. [Harnessing Agentic Evolution](content/papers/260517.md)이 리뷰 형식의 기준이다.
 - 에세이와 개발 글에서도 주요 섹션은 H2로 작성한다. 이미지 파일은 `static/YYYYMMDD/` 또는 `static/YYYY-MM-DD/`에 저장한다. 예를 들어 `static/20250813/1.jpg`는 글에서 `![이미지 설명](/20250813/1.jpg)`로 참조한다.
 - 초안으로 요청된 글에는 `draft: true`를 사용한다. 현재 `buildFuture: true`이므로 날짜를 미래로 설정해도 초안처럼 숨겨지지 않는다.
 
