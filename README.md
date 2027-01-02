@@ -16,13 +16,14 @@ Hugo + PaperMod 기반 개인 블로그 — 아티클, 논문노트, 기술노�
 
 `AGENTS.md`와 `.agents/skills/` 규칙에 따라 논문 리뷰·아티클 게시·빌드 검증·배포를 채팅으로 요청할 수 있습니다.
 
-- 논문 PDF·링크·초록 전달 → `publish-paper` 스킬로 규격화된 리뷰 작성
 - 일기·아티클 원문 전달 → `publish-article` 스킬로 원문 구조를 유지해 게시용 복사본 생성
-- "게시해 줘" 요청 시 해당 파일만 커밋·푸시 후 GitHub Pages 배포 확인
+- 논문 PDF·링크·초록·리뷰 초안 전달 → `publish-paper` 스킬로 규격화된 리뷰 작성
+- 개발·구현·튜토리얼 노트 전달 → `publish-tech` 스킬로 코드·구조를 유지해 기술노트 작성
+- 별도 보류 요청("초안으로", "저장만")이 없으면 **빌드 검증 → 커밋·푸시 → GitHub Pages 배포 및 URL 확인**까지 자동 진행
 
 ### B. 직접 마크다운으로 쓰기
 
-1. `content/papers/`, `content/article/`, `content/dev/` 중 해당 폴더에 `YYMMDD.md` 파일 생성
+1. `content/article/`, `content/papers/`, `content/dev/` 중 해당 폴더에 `YYMMDD.md` 파일 생성
 2. front matter 작성:
 
 ```yaml
@@ -57,7 +58,7 @@ hugo server -D   # http://localhost:1313
 
 ```
 .
-├── .agents/skills/      # 블로그 작성 스킬 (publish-paper, publish-article)
+├── .agents/skills/      # 블로그 작성 스킬 (publish-article, publish-paper, publish-tech)
 ├── .github/workflows/   # GitHub Actions 배포 워크플로우
 ├── assets/css/extended/ # 블로그 전용 CSS
 ├── content/             # 블로그 글 콘텐츠
