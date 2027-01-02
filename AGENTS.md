@@ -11,8 +11,8 @@
 | 디렉터리 | `categories` |
 | --- | --- |
 | `content/article/` | `아티클` |
-| `content/papers/` | `논문` |
-| `content/dev/` | `개발` |
+| `content/papers/` | `논문노트` |
+| `content/dev/` | `기술노트` |
 
 - 제목에는 `[논문]`, `[아티클]`, `[생각]`, `[기술]`, `[개발]` 같은 대괄호 분류 접두사를 붙이지 않는다.
 

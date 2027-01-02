@@ -59,9 +59,16 @@ params:
   #   mapping: "pathname"
   #   lang: "ko"
 
+  assets:
+    favicon: "/favicon.ico?v=2"
+    favicon16x16: "/favicon-16x16.png?v=2"
+    favicon32x32: "/favicon-32x32.png?v=2"
+    apple_touch_icon: "/favicon.png?v=2"
+    theme_color: "#ffffff"
+
   label:
     text: "ulysses3217's BLOG"
-    icon: /icon.png
+    icon: /icon.png?v=2
     iconHeight: 20
 
   # home-info mode
@@ -101,11 +108,11 @@ menu:
       url: /article/
       weight: 10
     - identifier: papers
-      name: 논문
+      name: 논문노트
       url: /papers/
       weight: 20
     - identifier: dev
-      name: 개발
+      name: 기술노트
       url: /dev/
       weight: 30
     - identifier: archives

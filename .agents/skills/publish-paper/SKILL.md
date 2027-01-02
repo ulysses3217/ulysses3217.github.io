@@ -44,6 +44,6 @@ description: 사용자가 논문 PDF, 원문 링크, 본문, 초록 또는 이�
 
 - 작성 전 `content/papers/`에서 같은 논문이 이미 있는지 제목으로 먼저 확인한다. 중복이면 새 파일을 만들지 말고 기존 글을 업데이트할지 사용자에게 먼저 확인한다.
 - 날짜는 사용자가 지정한 날짜를 우선한다. 지정하지 않았다면 한국 표준시의 오늘 날짜를 사용하고 front matter에 `+09:00`을 명시한다. 새 글은 `content/papers/YYMMDD.md`에 저장한다. 같은 날짜에 다른 글이 있으면 기존 글을 보존하고 `YYMMDD2.md`, `YYMMDD3.md` 순으로 빈 이름을 선택한다.
-- front matter에는 `author: "ulysses3217"`, `title: "원문 제목"`(대괄호 분류 접두사 없음), `description: "한 줄 핵심 요약"`(홈 카드 및 공유 미리보기용), `categories: "논문"`, `weight: 10`, `ShowToc: true`, `TocOpen: false`를 사용한다. 수식이 있으면 `math: true`를 추가한다. 초안 요청이면 `draft: true`를 사용한다.
+- front matter에는 `author: "ulysses3217"`, `title: "원문 제목"`(대괄호 분류 접두사 없음), `description: "한 줄 핵심 요약"`(홈 카드 및 공유 미리보기용), `categories: "논문노트"`, `weight: 10`, `ShowToc: true`, `TocOpen: false`를 사용한다. 수식이 있으면 `math: true`를 추가한다. 초안 요청이면 `draft: true`를 사용한다.
 - 저장 후 임시 출력 디렉터리에서 `hugo --gc --minify --noBuildLock`을 실행해 생성된 페이지의 제목, `description`, 목차, 표와 수식 설정을 확인한다. 초안 검증에는 `--buildDrafts`를 사용한다.
 - 공개 게시를 요청받으면 지정한 글과 그 글에 필요한 에셋만 선택해 커밋한다. 다른 작업의 미푸시 커밋이 함께 올라가는지 확인한 뒤 `origin/main`에 푸시한다. 해당 커밋의 GitHub Pages Actions 배포가 성공하면 공개 URL을 열어 확인하고 파일 경로와 링크를 전달한다.

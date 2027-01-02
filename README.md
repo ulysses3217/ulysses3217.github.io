@@ -1,6 +1,6 @@
 # ulysses3217.github.io
 
-Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 아티클을 기록하는 공간.
+Hugo + PaperMod 기반 개인 블로그 — 아티클, 논문노트, 기술노트를 기록하는 공간.
 
 - **블로그 주소**: https://ulysses3217.github.io
 - **프레임워크**: Hugo + PaperMod 테마
@@ -30,7 +30,7 @@ Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 
 date: YYYY-MM-DD
 author: "ulysses3217"
 title: "제목"
-categories: "논문"
+categories: "논문노트"
 weight: 10
 ---
 ```
@@ -61,9 +61,9 @@ hugo server -D   # http://localhost:1313
 ├── .github/workflows/   # GitHub Actions 배포 워크플로우
 ├── assets/css/extended/ # 블로그 전용 CSS
 ├── content/             # 블로그 글 콘텐츠
-│   ├── papers/          # 논문 리뷰
 │   ├── article/         # 아티클
-│   └── dev/             # 기술/개발
+│   ├── papers/          # 논문노트
+│   └── dev/             # 기술노트
 ├── layouts/             # PaperMod 템플릿 오버라이드
 ├── static/              # 정적 리소스 (이미지 등)
 ├── themes/PaperMod/     # 테마 (서브모듈)
