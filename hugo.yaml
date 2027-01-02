@@ -14,6 +14,7 @@ minify:
   minifyOutput: true
 
 params:
+  mainSections: ["essay", "papers", "dev"]
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
   title: ulysses3217's BLOG
   description: "ML/AI 논문 리뷰, 기술 노트, 그리고 일상의 생각을 기록하는 공간"
@@ -104,10 +105,22 @@ params:
     keys: ["title", "permalink", "summary", "content"]
 menu:
   main:
+    - identifier: papers
+      name: 논문
+      url: /papers/
+      weight: 10
+    - identifier: essay
+      name: 생각
+      url: /essay/
+      weight: 20
+    - identifier: dev
+      name: 개발
+      url: /dev/
+      weight: 30
     - identifier: Categories
       name: Categories
       url: /categories/
-      weight: 10
+      weight: 40
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true
 markup:

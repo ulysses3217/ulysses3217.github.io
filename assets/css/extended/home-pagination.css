@@ -1,0 +1,36 @@
+.numbered-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.numbered-pagination a,
+.numbered-pagination span {
+    display: inline-flex;
+    min-width: 32px;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border-radius: var(--radius);
+    font-variant-numeric: tabular-nums;
+}
+
+.numbered-pagination a:hover {
+    background: var(--tertiary);
+}
+
+.numbered-pagination a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.numbered-pagination [aria-current="page"] {
+    color: var(--theme);
+    background: var(--primary);
+}
+
+.numbered-pagination .pagination-unavailable {
+    color: var(--secondary);
+}
