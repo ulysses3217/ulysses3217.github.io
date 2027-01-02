@@ -24,4 +24,4 @@
 - GitHub Actions는 Hugo Extended `0.152.2`를 사용한다. 처음 클론한 환경에서 테마가 비어 있으면 `git submodule update --init --recursive`로 초기화한다.
 - 로컬 미리보기는 `hugo server -D`를 실행한 뒤 `http://localhost:1313/`에서 확인한다. 배포용 빌드 검증에는 `hugo --gc --minify`를 사용한다. 기존 `public/`을 보존하며 확인하려면 `--destination`에 임시 디렉터리를 지정한다.
 - `main`에 푸시하면 `.github/workflows/deploy.yml`이 GitHub Pages를 배포한다. 배포를 요청받으면 Actions 실행 결과와 공개 사이트에서 영향받는 페이지를 확인한다.
-- `.claude/settings.json`의 Stop 훅은 Claude Code 세션이 끝날 때 `content/` 변경을 자동 커밋하고 푸시한다. Codex에서는 이 훅이 실행되지 않는다.
+- 자동 커밋·푸시 훅은 사용하지 않는다. 공개 게시나 푸시를 요청받았을 때만 관련 파일과 에셋을 선택해 커밋·푸시한다.

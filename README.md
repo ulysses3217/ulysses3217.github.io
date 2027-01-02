@@ -12,17 +12,13 @@ Hugo + PaperMod 기반 개인 블로그 — ML/AI 논문 리뷰, 기술 노트, 
 
 공통 글 작성 규칙과 배포 확인 방법은 [AGENTS.md](AGENTS.md)를 참고하세요.
 
-### A. Claude Code로 쓰기 (추천)
+### A. 에이전트 채팅으로 쓰기 (추천)
 
-```bash
-cd ~/Desktop/code/BLOG
-claude
-```
+`AGENTS.md`와 `.agents/skills/` 규칙에 따라 논문 리뷰·에세이 게시·빌드 검증·배포를 채팅으로 요청할 수 있습니다.
 
-Claude Code를 켠 뒤 원하는 글을 요청하면 됩니다:
-> "FlowNet 논문 리뷰 써줘" / "오늘 생각한 거 에세이로 써줘"
-
-세션 종료 시 **자동으로 commit + push**됩니다 (Stop 훅).
+- 논문 PDF·링크·초록 전달 → `paper-review` 스킬로 규격화된 리뷰 작성
+- 일기·에세이 원문 전달 → `publish-essay` 스킬로 원문 구조를 유지해 게시용 복사본 생성
+- "게시해 줘" 요청 시 해당 파일만 커밋·푸시 후 GitHub Pages 배포 확인
 
 ### B. 직접 마크다운으로 쓰기
 
@@ -39,24 +35,12 @@ weight: 10
 ---
 ```
 
-3. Claude Code가 열려 있으면 세션 종료 시 자동 push, 아니면 수동으로:
+3. 변경 사항을 커밋·푸시:
 
 ```bash
 git add content/
 git commit -m "새 글 추가"
 git push origin main
-```
-
-### 자동 push 훅 동작 원리
-
-`.claude/settings.json`에 Stop 훅이 설정되어 있습니다.
-
-```
-Claude Code 실행 → 글 작성 → 세션 종료
-                                  ↓
-             content/ 변경 감지 → 자동 commit + push
-                                  ↓
-                       GitHub Actions 빌드 & 배포
 ```
 
 ### 로컬 미리보기 (선택)
@@ -73,14 +57,17 @@ hugo server -D   # http://localhost:1313
 
 ```
 .
+├── .agents/skills/      # 블로그 작성 스킬 (paper-review, publish-essay)
 ├── .github/workflows/   # GitHub Actions 배포 워크플로우
-├── .claude/             # Claude Code 설정 (자동 push 훅, paper-review 스킬)
+├── assets/css/extended/ # 블로그 전용 CSS
 ├── content/             # 블로그 글 콘텐츠
 │   ├── papers/          # 논문 리뷰
 │   ├── essay/           # 에세이
 │   └── dev/             # 기술/개발
+├── layouts/             # PaperMod 템플릿 오버라이드
 ├── static/              # 정적 리소스 (이미지 등)
 ├── themes/PaperMod/     # 테마 (서브모듈)
+├── AGENTS.md            # 에이전트 작업 규칙
 └── hugo.yaml            # Hugo 설정 파일
 ```
 
