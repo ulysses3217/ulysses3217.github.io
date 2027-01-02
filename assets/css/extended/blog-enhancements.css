@@ -12,6 +12,11 @@ samp {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+/* 헤더 아이콘 모서리 다듬기 */
+.logo a img {
+  border-radius: 4px;
+}
+
 /* 포스트 메타 스타일 개선 */
 .post-meta,
 .entry-footer {
